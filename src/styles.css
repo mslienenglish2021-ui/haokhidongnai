@@ -194,7 +194,10 @@ p { font-size: 15px; line-height: 1.55; margin: 0; }
 .motto { white-space: pre-line; font: 700 22px/1.3 var(--serif); color: var(--xanh); margin-top: 16px; }
 .home-btn { width: 100%; height: 44px; border-radius: 22px; font: 700 12px Arial, sans-serif; letter-spacing: 1px; margin-top: 20px; }
 .place { font: italic 18px var(--italic); color: var(--navy); margin: 18px 0 6px; }
-.map-img { width: 100%; height: auto; border-radius: 10px; margin: 4px 0 10px; }
+.map-wrap { position: relative; display: block; margin: 4px 0 4px; }
+.map-img { width: 100%; height: auto; border-radius: 10px; }
+.map-pin { position: absolute; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; transform: translate(-50%, -100%) rotate(-45deg); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.map-hint { font: italic 13px var(--italic); color: #7a6a58; margin-bottom: 10px; }
 .map-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; text-align: left; margin-bottom: 10px; }
 .map-legend div { display: flex; gap: 8px; align-items: center; font-size: 11.5px; line-height: 1.25; color: #5b4a3a; }
 .map-legend b { font: 700 11px Arial, sans-serif; letter-spacing: .5px; }

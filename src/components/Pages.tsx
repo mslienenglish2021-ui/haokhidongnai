@@ -269,9 +269,16 @@ const PINS: [number, number][] = [
   [120, 135],
 ];
 
-// Shows public/img/bando.(png|jpg|jpeg|webp) once it is uploaded, with a legend of the
-// 4 booths' home regions; until then, a simple drawn map with 4 pins.
-const MAP_EXT = ['png', 'jpg', 'jpeg', 'webp'];
+// Shows public/img/bando.(jpg|png|jpeg|webp) with a pin on every home commune of
+// each booth's products (positions in % of the map image); until the file
+// exists, a simple drawn map with 4 pins.
+const MAP_EXT = ['jpg', 'png', 'jpeg', 'webp'];
+const MAP_PINS: Record<string, [string, number, number][]> = {
+  mui: [['Tân Triều', 32.5, 70.7], ['La Ngà', 58.0, 64.1], ['Bàu Hàm', 48.8, 69.5], ['Gia Kiệm', 53.6, 70.4]],
+  gaigai: [['Bình Lộc', 57.4, 72.6], ['Xuân Quế', 53.4, 78.1], ['Cẩm Mỹ', 60.3, 80.1]],
+  naipantry: [['Lộc Ninh', 22.1, 32.3], ['Bù Đăng', 59.6, 34.1], ['Định Quán', 65.3, 64.5], ['Long Khánh', 59.9, 74.3]],
+  origin: [['Bù Gia Mập', 54.5, 16.9], ['Bình Phước', 37.5, 47.0], ['Phú Riềng', 39.3, 39.6], ['Đồng Xoài', 30.9, 46.8]],
+};
 const REGIONS: Record<string, { vi: string; en: string }> = {
   mui: { vi: 'Tây & trung tâm', en: 'West & centre' },
   gaigai: { vi: 'Quanh Long Khánh', en: 'Around Long Khánh' },
@@ -284,7 +291,20 @@ function FlavourMap({ visited, lang }: { visited: string[]; lang: Lang }) {
   if (i < MAP_EXT.length) {
     return (
       <>
-        <img className="map-img" src={`img/bando.${MAP_EXT[i]}`} alt={tr(THANKS.map, lang)} onError={() => setI(i + 1)} />
+        <a className="map-wrap" href={`img/bando.${MAP_EXT[i]}`} target="_blank" rel="noreferrer">
+          <img className="map-img" src={`img/bando.${MAP_EXT[i]}`} alt={tr(THANKS.map, lang)} onError={() => setI(i + 1)} />
+          {BRANDS.flatMap((b) =>
+            MAP_PINS[b.id].map(([place, x, y]) => (
+              <span
+                key={b.id + place}
+                className="map-pin"
+                title={`${b.name} · ${place}`}
+                style={{ left: `${x}%`, top: `${y}%`, background: b.color, opacity: visited.includes(b.id) ? 1 : 0.4 }}
+              />
+            )),
+          )}
+        </a>
+        <div className="map-hint">{lang === 'vi' ? 'Chạm vào bản đồ để phóng to' : 'Tap the map to zoom in'}</div>
         <div className="map-legend">
           {BRANDS.map((b) => {
             const on = visited.includes(b.id);
