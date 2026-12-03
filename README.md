@@ -33,6 +33,7 @@ Toàn bộ chữ (tiếng Việt và tiếng Anh) nằm trong **`src/content.ts`
 | `gaigai.png` | GAI GAI CLUB |
 | `naipantry.png` | NAI PANTRY |
 | `origin.jpg` | ORIGIN CODE |
+| `bando.png` | Bản đồ hương vị Đồng Nai (trang 7) |
 
 Khi chưa có file, trang tự hiện tên thương hiệu thay cho logo.
 

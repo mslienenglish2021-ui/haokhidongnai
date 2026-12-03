@@ -269,6 +269,58 @@ const PINS: [number, number][] = [
   [120, 135],
 ];
 
+// Shows public/img/bando.(png|jpg|jpeg|webp) once it is uploaded, with a legend of the
+// 4 booths' home regions; until then, a simple drawn map with 4 pins.
+const MAP_EXT = ['png', 'jpg', 'jpeg', 'webp'];
+const REGIONS: Record<string, { vi: string; en: string }> = {
+  mui: { vi: 'Tây & trung tâm', en: 'West & centre' },
+  gaigai: { vi: 'Quanh Long Khánh', en: 'Around Long Khánh' },
+  naipantry: { vi: 'Đông & Đông Bắc', en: 'East & Northeast' },
+  origin: { vi: 'Phía Bắc', en: 'North' },
+};
+
+function FlavourMap({ visited, lang }: { visited: string[]; lang: Lang }) {
+  const [i, setI] = useState(0);
+  if (i < MAP_EXT.length) {
+    return (
+      <>
+        <img className="map-img" src={`img/bando.${MAP_EXT[i]}`} alt={tr(THANKS.map, lang)} onError={() => setI(i + 1)} />
+        <div className="map-legend">
+          {BRANDS.map((b) => {
+            const on = visited.includes(b.id);
+            return (
+              <div key={b.id} style={{ opacity: on ? 1 : 0.45 }}>
+                <i style={{ background: b.color }}>{on ? '✓' : ''}</i>
+                <span>
+                  <b style={{ color: b.color }}>{b.name}</b>
+                  <br />
+                  {tr(REGIONS[b.id], lang)}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </>
+    );
+  }
+  return (
+    <svg viewBox="0 0 300 200" style={{ width: '100%' }} aria-hidden="true">
+      <path d="M40 40 C90 10 150 30 190 20 S270 40 275 90 S250 170 190 180 S80 190 50 150 S10 70 40 40Z" fill="#E7F1DF" stroke="#0A7943" strokeWidth="2" />
+      <path d="M60 170 C120 130 160 150 200 110 S260 60 290 60" stroke="#5BA7C9" strokeWidth="5" fill="none" opacity=".6" />
+      {BRANDS.map((b, i) => {
+        const [x, y] = PINS[i];
+        const on = visited.includes(b.id);
+        return (
+          <g key={b.id} transform={`translate(${x} ${y})`} opacity={on ? 1 : 0.35}>
+            <path d="M0 -24 a10 10 0 0 1 10 10 c0 8-10 16-10 16 s-10-8-10-16 a10 10 0 0 1 10-10z" fill={b.color} />
+            <circle cy="-14" r="4" fill="#fff" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export function Thanks({ lang, go, visited }: PageProps) {
   const count = BRANDS.filter((b) => visited.includes(b.id)).length;
   return (
@@ -281,20 +333,7 @@ export function Thanks({ lang, go, visited }: PageProps) {
         <Divider />
         <div className="card" style={{ padding: 10 }}>
           <h2 className="h3" style={{ textAlign: 'center' }}>{tr(THANKS.map, lang)}</h2>
-          <svg viewBox="0 0 300 200" style={{ width: '100%' }} aria-hidden="true">
-            <path d="M40 40 C90 10 150 30 190 20 S270 40 275 90 S250 170 190 180 S80 190 50 150 S10 70 40 40Z" fill="#E7F1DF" stroke="#0A7943" strokeWidth="2" />
-            <path d="M60 170 C120 130 160 150 200 110 S260 60 290 60" stroke="#5BA7C9" strokeWidth="5" fill="none" opacity=".6" />
-            {BRANDS.map((b, i) => {
-              const [x, y] = PINS[i];
-              const on = visited.includes(b.id);
-              return (
-                <g key={b.id} transform={`translate(${x} ${y})`} opacity={on ? 1 : 0.35}>
-                  <path d="M0 -24 a10 10 0 0 1 10 10 c0 8-10 16-10 16 s-10-8-10-16 a10 10 0 0 1 10-10z" fill={b.color} />
-                  <circle cy="-14" r="4" fill="#fff" />
-                </g>
-              );
-            })}
-          </svg>
+          <FlavourMap visited={visited} lang={lang} />
           <div className="pill">
             {count} / 4 {tr(THANKS.done, lang)}
           </div>
